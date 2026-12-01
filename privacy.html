@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashaura — Privacy Policy</title>
+  <meta name="description" content="Privacy Policy for Dashaura CarPlay Cockpit Widgets & Driver Utility." />
+  <style>
+    :root {
+      --sand: #F2EFE7;
+      --ivory: #FAF8F2;
+      --limestone: #EAE5DA;
+      --emerald: #144032;
+      --emerald-soft: rgba(20, 64, 50, 0.08);
+      --terracotta: #DC532D;
+      --ink: #181A19;
+      --ink-muted: #5A5B56;
+      --border: rgba(24, 26, 25, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--sand);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 28px 20px 64px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding-bottom: 24px; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+      color: var(--ink); font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700; font-size: 13px; letter-spacing: 0.12em;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 999px; background: var(--terracotta); }
+    nav { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    nav a {
+      text-decoration: none; color: var(--ink-muted); font-size: 14px; font-weight: 600;
+      padding: 6px 12px; border-radius: 999px;
+    }
+    nav a.active, nav a:hover { background: var(--ivory); color: var(--emerald); }
+    .lang-toggle {
+      display: inline-flex; background: var(--limestone); padding: 3px;
+      border-radius: 999px; border: 1px solid var(--border);
+    }
+    .lang-btn {
+      border: none; background: transparent; padding: 5px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; color: var(--ink-muted); cursor: pointer;
+    }
+    .lang-btn.active { background: var(--emerald); color: var(--ivory); }
+    main {
+      margin-top: 28px; background: var(--ivory); border: 1px solid var(--border);
+      border-radius: 22px; padding: 32px 26px;
+    }
+    .meta {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+      color: var(--emerald); text-transform: uppercase; margin-bottom: 10px;
+    }
+    h1 { font-family: Georgia, "New York", serif; font-size: 30px; margin-bottom: 12px; }
+    h2 { font-family: Georgia, "New York", serif; font-size: 19px; margin-top: 24px; margin-bottom: 8px; color: var(--emerald); }
+    p, li { font-size: 15px; color: var(--ink); margin-bottom: 10px; }
+    ul { padding-left: 20px; margin-bottom: 12px; }
+    .callout {
+      background: var(--emerald-soft); border-left: 3px solid var(--emerald);
+      padding: 14px 16px; border-radius: 10px; margin: 18px 0; font-size: 14.5px;
+    }
+    a.link { color: var(--emerald); font-weight: 600; }
+    footer {
+      margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      font-size: 13px; color: var(--ink-muted);
+    }
+    footer a { color: var(--emerald); text-decoration: none; font-weight: 600; }
+    [data-lang="tr"] { display: none; }
+    html.tr [data-lang="en"] { display: none; }
+    html.tr [data-lang="tr"] { display: block; }
+    html.tr span[data-lang="tr"] { display: inline; }
+    html.tr span[data-lang="en"] { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html">
+        <span class="dot"></span>
+        <span>DASHAURA</span>
+      </a>
+      <nav>
+        <a href="index.html"><span data-lang="en">Overview</span><span data-lang="tr">Genel Bakış</span></a>
+        <a href="support.html"><span data-lang="en">Support</span><span data-lang="tr">Destek</span></a>
+        <a href="privacy.html" class="active"><span data-lang="en">Privacy</span><span data-lang="tr">Gizlilik</span></a>
+        <a href="terms.html"><span data-lang="en">Terms</span><span data-lang="tr">Koşullar</span></a>
+        <div class="lang-toggle">
+          <button type="button" class="lang-btn active" data-set-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="tr">TR</button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <div class="meta" data-lang="en">EFFECTIVE DATE: DECEMBER 1, 2026</div>
+      <div class="meta" data-lang="tr">YÜRÜRLÜK TARİHİ: 1 ARALIK 2026</div>
+
+      <h1 data-lang="en">Privacy Policy</h1>
+      <h1 data-lang="tr">Gizlilik Politikası</h1>
+
+      <div class="callout" data-lang="en">
+        <strong>Short Summary:</strong> Dashaura does not require an account, does not contain third-party ad trackers, and does not collect, sell, or upload your personal driving or location data to developer servers. Your cockpit data stays on your device.
+      </div>
+      <div class="callout" data-lang="tr">
+        <strong>Kısa Özet:</strong> Dashaura hesap açmanızı gerektirmez, üçüncü taraf reklam takipçileri içermez ve kişisel sürüş ya da konum verilerinizi geliştirici sunucularına yüklemez veya satmaz. Kokpit verileriniz cihazınızda kalır.
+      </div>
+
+      <div data-lang="en">
+        <h2>1. Data Stored on Your Device</h2>
+        <p>All garage profiles (vehicle name, license plate text, country plate style, odometer, battery/fuel logs, service intervals, parking timer, and widget preferences) are stored locally on your iPhone using Apple’s encrypted App Group container (<code>group.com.viralstudio.dashaura</code>) strictly to keep the Dashaura app and its CarPlay / Home Screen widgets synchronized.</p>
+
+        <h2>2. Location Services (When In Use)</h2>
+        <p>With your explicit permission, Dashaura accesses your device location solely to power core driver features:</p>
+        <ul>
+          <li>Saving Smart Parking GPS pins and providing walking directions back to your parked vehicle.</li>
+          <li>Centering the interactive Apple Maps pin picker so you can select destinations or parking spots.</li>
+          <li>Calculating live driving commute time (ETA) and traffic status to your saved destination via Apple MapKit.</li>
+        </ul>
+        <p>Location coordinates and destination queries are processed via Apple CoreLocation / MapKit and stored only locally on your device. They are never sent to external developer servers or shared with advertisers.</p>
+
+        <h2>3. Photo Library Access</h2>
+        <p>If you choose to upload a photo of your own vehicle, Dashaura uses Apple’s on-device Vision framework to isolate your car and saves a local PNG cutout inside your device’s App Group folder for CarPlay display. Your photos never leave your device.</p>
+
+        <h2>4. Notifications</h2>
+        <p>Optional parking meter expiration reminders are scheduled locally on your iPhone using Apple UserNotifications. No remote push notification servers or device push tokens are used.</p>
+
+        <h2>5. In-App Purchases &amp; Subscriptions</h2>
+        <p>Pro subscriptions and Lifetime unlocks are processed securely by Apple through the App Store. When configured, RevenueCat may process anonymous App Store purchase receipts strictly to verify active Pro entitlement status across your devices, without collecting advertising identifiers (IDFA) or cross-app tracking data.</p>
+
+        <h2>6. Children’s Privacy</h2>
+        <p>Dashaura is a driver utility application and does not knowingly collect personal information from children under 13 (or the minimum legal age in your jurisdiction).</p>
+
+        <h2>7. Your Control &amp; Data Deletion</h2>
+        <p>Because your data is stored locally on your device, you have full control at all times. You can clear parking pins, delete vehicles, remove energy logs inside the app, or remove all local data permanently by deleting Dashaura from your iPhone.</p>
+
+        <h2>8. Contact Us</h2>
+        <!-- NOTE: Replace support@dashaura.app with your active contact email before submitting to App Store Connect if you use a different address. -->
+        <p>If you have any questions about this Privacy Policy, contact us at <a class="link" href="mailto:support@dashaura.app">support@dashaura.app</a>.</p>
+      </div>
+
+      <div data-lang="tr">
+        <h2>1. Cihazınızda Saklanan Veriler</h2>
+        <p>Tüm garaj profilleriniz (araç adı, plaka metni, ülke plaka şablonu, kilometre, şarj/yakıt kayıtları, bakım aralıkları, park sayacı ve widget tercihleri), yalnızca Dashaura uygulamasını ve CarPlay / Ana Ekran widget’larını senkronize tutmak için iPhone’unuzdaki şifreli App Group alanında (<code>group.com.viralstudio.dashaura</code>) yerel olarak saklanır.</p>
+
+        <h2>2. Konum Servisleri (Kullanırken)</h2>
+        <p>Açık izninizle Dashaura konumunuza yalnızca şu temel sürücü özellikleri için erişir:</p>
+        <ul>
+          <li>Akıllı Park GPS pinini kaydetmek ve aracınıza yürüme yönlendirmesi açmak.</li>
+          <li>Hedef veya park yeri seçebilmeniz için etkileşimli Apple Haritalar pin seçicisini konumunuza ortalamak.</li>
+          <li>Kayıtlı hedefinize olan canlı sürüş süresini (ETA) ve trafik durumunu Apple MapKit üzerinden hesaplamak.</li>
+        </ul>
+        <p>Konum koordinatları ve rota sorguları Apple CoreLocation / MapKit aracılığıyla işlenir ve yalnızca cihazınızda saklanır; geliştirici sunucularına gönderilmez veya reklamcılarla paylaşılmaz.</p>
+
+        <h2>3. Fotoğraf Arşivi Erişimi</h2>
+        <p>Kendi aracınızın fotoğrafını seçtiğinizde, Dashaura arka planı kaldırmak için Apple’ın cihaz içi Vision teknolojisini kullanır ve sonucu yalnızca CarPlay widget’ında göstermek üzere cihazınızdaki yerel alana kaydeder. Fotoğraflarınız cihazınızdan dışarı çıkmaz.</p>
+
+        <h2>4. Bildirimler</h2>
+        <p>İsteğe bağlı park süresi bitimi hatırlatmaları iPhone’unuzda yerel olarak zamanlanır; uzaktan bildirim sunucusu kullanılmaz.</p>
+
+        <h2>5. Uygulama İçi Satın Alımlar ve Abonelikler</h2>
+        <p>Pro abonelikler ve Ömür Boyu Anahtar satın alımları Apple App Store tarafından güvenle işlenir. Yapılandırıldığında RevenueCat, reklam kimliği (IDFA) veya uygulamalar arası takip verisi toplamadan yalnızca aktif Pro hakkını doğrulamak amacıyla anonim App Store makbuz bilgilerini işleyebilir.</p>
+
+        <h2>6. Verilerin Kontrolü ve Silinmesi</h2>
+        <p>Tüm kokpit verileriniz cihazınızda tutulduğu için park pinlerini, araçları veya enerji kayıtlarını uygulama içinden silebilir; uygulamayı silerek tüm yerel verileri kalıcı olarak temizleyebilirsiniz.</p>
+
+        <h2>7. İletişim</h2>
+        <p>Bu Gizlilik Politikası ile ilgili sorularınız için <a class="link" href="mailto:support@dashaura.app">support@dashaura.app</a> adresinden bize ulaşabilirsiniz.</p>
+      </div>
+    </main>
+
+    <footer>
+      <span>Dashaura · Privacy Policy</span>
+      <span><a href="support.html"><span data-lang="en">Support &amp; FAQ</span><span data-lang="tr">Destek &amp; SSS</span></a></span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var html = document.documentElement;
+      var btns = document.querySelectorAll("[data-set-lang]");
+      function setLang(lang) {
+        if (lang === "tr") {
+          html.classList.add("tr"); html.setAttribute("lang", "tr");
+        } else {
+          html.classList.remove("tr"); html.setAttribute("lang", "en");
+        }
+        btns.forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-set-lang") === lang); });
+      }
+      var paramLang = new URLSearchParams(window.location.search).get("lang");
+      if (paramLang === "tr" || (!paramLang && (navigator.language || "").toLowerCase().startsWith("tr"))) setLang("tr");
+      btns.forEach(function (b) { b.addEventListener("click", function () { setLang(b.getAttribute("data-set-lang")); }); });
+    })();
+  </script>
+</body>
+</html>

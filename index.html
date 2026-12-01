@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashaura — CarPlay Cockpit Widgets &amp; Driver Utility</title>
+  <meta name="description" content="Editorial Apple CarPlay cockpit widgets, smart GPS parking beacon, Apple Maps pin picker, live traffic ETA, 12 country license plates, and custom ignition chimes." />
+  <style>
+    :root {
+      --sand: #F2EFE7;
+      --ivory: #FAF8F2;
+      --limestone: #EAE5DA;
+      --emerald: #144032;
+      --emerald-soft: rgba(20, 64, 50, 0.08);
+      --terracotta: #DC532D;
+      --terracotta-soft: rgba(220, 83, 45, 0.12);
+      --ink: #181A19;
+      --ink-muted: #5A5B56;
+      --border: rgba(24, 26, 25, 0.12);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--sand);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--terracotta);
+      display: inline-block;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    nav a.active, nav a:hover {
+      background: var(--ivory);
+      color: var(--emerald);
+    }
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--limestone);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--emerald);
+      color: var(--ivory);
+    }
+    .hero {
+      margin-top: 32px;
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 28px;
+    }
+    .pill {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: Georgia, "New York", serif;
+      font-size: clamp(28px, 4.6vw, 40px);
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .lead {
+      font-size: 16.5px;
+      color: var(--ink-muted);
+      max-width: 68ch;
+      margin-bottom: 24px;
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--border);
+    }
+    .btn-primary {
+      background: var(--emerald);
+      color: var(--ivory);
+      border-color: var(--emerald);
+    }
+    .btn-secondary {
+      background: var(--sand);
+      color: var(--ink);
+    }
+    .grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .card-kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 6px;
+    }
+    .card h2 {
+      font-family: Georgia, "New York", serif;
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    footer a {
+      color: var(--emerald);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    [data-lang="tr"] { display: none; }
+    html.tr [data-lang="en"] { display: none; }
+    html.tr [data-lang="tr"] { display: block; }
+    html.tr span[data-lang="tr"], html.tr a[data-lang="tr"] { display: inline-flex; }
+    html.tr span[data-lang="en"], html.tr a[data-lang="en"] { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html">
+        <span class="dot"></span>
+        <span>DASHAURA</span>
+      </a>
+      <nav>
+        <a href="index.html" class="active"><span data-lang="en">Overview</span><span data-lang="tr">Genel Bakış</span></a>
+        <a href="support.html"><span data-lang="en">Support</span><span data-lang="tr">Destek</span></a>
+        <a href="privacy.html"><span data-lang="en">Privacy</span><span data-lang="tr">Gizlilik</span></a>
+        <a href="terms.html"><span data-lang="en">Terms</span><span data-lang="tr">Koşullar</span></a>
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-set-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="tr">TR</button>
+        </div>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="pill" data-lang="en">CARPLAY COCKPIT &amp; DRIVER UTILITY</div>
+      <div class="pill" data-lang="tr">CARPLAY KOKPİT &amp; SÜRÜCÜ ASİSTANI</div>
+
+      <h1 data-lang="en">Your Vehicle Cockpit, Crafted for Apple CarPlay.</h1>
+      <h1 data-lang="tr">Aracınıza Özel, Apple CarPlay Uyumlu Akıllı Kokpit.</h1>
+
+      <p class="lead" data-lang="en">
+        Dashaura pairs custom CarPlay dashboard widgets with day-and-night adaptive themes, one-tap Smart GPS Parking, Apple Maps pin selection, live traffic ETA, 12 country license plates, and tailored ignition chimes—100% private on your iPhone.
+      </p>
+      <p class="lead" data-lang="tr">
+        Dashaura; gündüz ve gece sürüşüne otomatik uyum sağlayan CarPlay araç takımlarını, tek dokunuşla GPS Park Pini, Apple Haritalar pin seçici, canlı trafik süresi, 12 ülke orijinal plaka şablonu ve özel karşılama sesleriyle birleştirir — tamamen cihazınızda, hesap gerekmeden.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="support.html">
+          <span data-lang="en">CarPlay Setup &amp; Help</span>
+          <span data-lang="tr">CarPlay Kurulum &amp; Yardım</span>
+        </a>
+        <a class="btn btn-secondary" href="privacy.html">
+          <span data-lang="en">On-Device Privacy Policy</span>
+          <span data-lang="tr">Cihaz İçi Gizlilik Politikası</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <div class="card-kicker" data-lang="en">WIDGETS · SLOT 1 &amp; 2</div>
+        <div class="card-kicker" data-lang="tr">ARAÇ TAKIMLARI · SLOT 1 &amp; 2</div>
+        <h2 data-lang="en">6 Interactive CarPlay Cards</h2>
+        <h2 data-lang="tr">6 Etkileşimli CarPlay Kartı</h2>
+        <p data-lang="en">Garage showcase with your vehicle cutout, Smart Parking Pin, EV/Fuel telemetry, Live Commute ETA, Service Radar, and Chrono Dash.</p>
+        <p data-lang="tr">Aracınızın dekupe fotoğrafı, Park Pini, EV/Yakıt menzil göstergesi, Canlı Trafik Süresi, Bakım Radarı ve Chrono Dash.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-kicker" data-lang="en">GPS &amp; APPLE MAPS</div>
+        <div class="card-kicker" data-lang="tr">GPS &amp; APPLE HARİTALAR</div>
+        <h2 data-lang="en">Smart Parking &amp; Live ETA</h2>
+        <h2 data-lang="tr">Akıllı Park &amp; Canlı Rota</h2>
+        <p data-lang="en">Save your parking spot from CarPlay or fine-tune coordinates on Apple Maps, get meter expiration alerts, and track real-time driving ETA.</p>
+        <p data-lang="tr">Park konumunuzu tek dokunuşla kaydedin veya Apple Haritalar’da pini ayarlayın, süre uyarıları alın ve canlı trafik süresini görün.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-kicker" data-lang="en">ZERO CLOUD TRACKING</div>
+        <div class="card-kicker" data-lang="tr">SIFIR BULUT TAKİBİ</div>
+        <h2 data-lang="en">100% On-Device Privacy</h2>
+        <h2 data-lang="tr">%100 Cihaz İçi Gizlilik</h2>
+        <p data-lang="en">No account sign-up, no advertising SDKs, and no location history uploads. Everything lives inside your encrypted iOS App Group.</p>
+        <p data-lang="tr">Üyelik yok, reklam takipçisi yok, konum geçmişi sunucuya yüklenmez. Tüm veriniz cihazınızdaki şifreli alanda kalır.</p>
+      </article>
+    </section>
+
+    <footer>
+      <span>Dashaura · Built for iOS &amp; Apple CarPlay</span>
+      <span>
+        <a href="support.html"><span data-lang="en">Support</span><span data-lang="tr">Destek</span></a>
+        &nbsp;·&nbsp;
+        <a href="privacy.html"><span data-lang="en">Privacy Policy</span><span data-lang="tr">Gizlilik Politikası</span></a>
+      </span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var html = document.documentElement;
+      var btns = document.querySelectorAll("[data-set-lang]");
+      function setLang(lang) {
+        if (lang === "tr") {
+          html.classList.add("tr");
+          html.setAttribute("lang", "tr");
+        } else {
+          html.classList.remove("tr");
+          html.setAttribute("lang", "en");
+        }
+        btns.forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-set-lang") === lang);
+        });
+      }
+      var paramLang = new URLSearchParams(window.location.search).get("lang");
+      if (paramLang === "tr" || (!paramLang && (navigator.language || "").toLowerCase().startsWith("tr"))) {
+        setLang("tr");
+      }
+      btns.forEach(function (b) {
+        b.addEventListener("click", function () { setLang(b.getAttribute("data-set-lang")); });
+      });
+    })();
+  </script>
+</body>
+</html>

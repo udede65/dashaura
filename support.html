@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashaura — Support &amp; CarPlay Guide</title>
+  <meta name="description" content="Setup instructions, CarPlay widget troubleshooting, Apple Shortcuts automation, and support for Dashaura." />
+  <style>
+    :root {
+      --sand: #F2EFE7;
+      --ivory: #FAF8F2;
+      --limestone: #EAE5DA;
+      --emerald: #144032;
+      --emerald-soft: rgba(20, 64, 50, 0.08);
+      --terracotta: #DC532D;
+      --ink: #181A19;
+      --ink-muted: #5A5B56;
+      --border: rgba(24, 26, 25, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--sand); color: var(--ink); line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 28px 20px 64px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding-bottom: 24px; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+      color: var(--ink); font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700; font-size: 13px; letter-spacing: 0.12em;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 999px; background: var(--terracotta); }
+    nav { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    nav a {
+      text-decoration: none; color: var(--ink-muted); font-size: 14px; font-weight: 600;
+      padding: 6px 12px; border-radius: 999px;
+    }
+    nav a.active, nav a:hover { background: var(--ivory); color: var(--emerald); }
+    .lang-toggle {
+      display: inline-flex; background: var(--limestone); padding: 3px;
+      border-radius: 999px; border: 1px solid var(--border);
+    }
+    .lang-btn {
+      border: none; background: transparent; padding: 5px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; color: var(--ink-muted); cursor: pointer;
+    }
+    .lang-btn.active { background: var(--emerald); color: var(--ivory); }
+    main { margin-top: 28px; display: grid; gap: 16px; }
+    .panel {
+      background: var(--ivory); border: 1px solid var(--border);
+      border-radius: 20px; padding: 26px 24px;
+    }
+    .kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      color: var(--terracotta); text-transform: uppercase; margin-bottom: 6px;
+    }
+    h1 { font-family: Georgia, "New York", serif; font-size: 30px; margin-bottom: 8px; }
+    h2 { font-family: Georgia, "New York", serif; font-size: 20px; margin-bottom: 10px; color: var(--emerald); }
+    p, li { font-size: 15px; color: var(--ink); margin-bottom: 8px; }
+    ol, ul { padding-left: 20px; }
+    .faq-item { padding: 12px 0; border-top: 1px solid var(--border); }
+    .faq-item:first-of-type { border-top: none; padding-top: 4px; }
+    .faq-q { font-weight: 700; margin-bottom: 4px; color: var(--ink); }
+    .faq-a { color: var(--ink-muted); font-size: 14.5px; margin-bottom: 0; }
+    a.link { color: var(--emerald); font-weight: 600; }
+    footer {
+      margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      font-size: 13px; color: var(--ink-muted);
+    }
+    footer a { color: var(--emerald); text-decoration: none; font-weight: 600; }
+    [data-lang="tr"] { display: none; }
+    html.tr [data-lang="en"] { display: none; }
+    html.tr [data-lang="tr"] { display: block; }
+    html.tr span[data-lang="tr"] { display: inline; }
+    html.tr span[data-lang="en"] { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html">
+        <span class="dot"></span>
+        <span>DASHAURA</span>
+      </a>
+      <nav>
+        <a href="index.html"><span data-lang="en">Overview</span><span data-lang="tr">Genel Bakış</span></a>
+        <a href="support.html" class="active"><span data-lang="en">Support</span><span data-lang="tr">Destek</span></a>
+        <a href="privacy.html"><span data-lang="en">Privacy</span><span data-lang="tr">Gizlilik</span></a>
+        <a href="terms.html"><span data-lang="en">Terms</span><span data-lang="tr">Koşullar</span></a>
+        <div class="lang-toggle">
+          <button type="button" class="lang-btn active" data-set-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="tr">TR</button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="panel">
+        <div class="kicker" data-lang="en">HELP &amp; SETUP</div>
+        <div class="kicker" data-lang="tr">YARDIM &amp; KURULUM</div>
+        <h1 data-lang="en">Dashaura Support</h1>
+        <h1 data-lang="tr">Dashaura Destek</h1>
+        <p data-lang="en">Everything you need to add Dashaura to Apple CarPlay, automate parking pins, configure license plates, or manage your Pro subscription.</p>
+        <p data-lang="tr">Dashaura’yı Apple CarPlay’e eklemek, park pinini otomatikleştirmek, plakanızı düzenlemek ve Pro aboneliğinizi yönetmek için adım adım rehber.</p>
+      </section>
+
+      <section class="panel" data-lang="en">
+        <h2>How to Add Widgets to Apple CarPlay</h2>
+        <ol>
+          <li>Open the iPhone <strong>Settings</strong> app and go to <strong>General → CarPlay</strong>.</li>
+          <li>Select your vehicle under <strong>My Cars</strong>, then tap <strong>Widgets</strong>.</li>
+          <li>Tap <strong>Add Widget</strong> and choose <strong>Dashaura · Slot 1</strong> for Stack 1.</li>
+          <li>On widescreen CarPlay displays, add <strong>Dashaura · Slot 2</strong> to Stack 2 so both modules appear side by side.</li>
+          <li>Return to Dashaura <strong>Studio</strong> to customize your vehicle, country license plate, Day/Night Drive mode, and active modules.</li>
+        </ol>
+      </section>
+
+      <section class="panel" data-lang="tr">
+        <h2>Apple CarPlay’e Araç Takımı Ekleme</h2>
+        <ol>
+          <li>iPhone’da <strong>Ayarlar → Genel → CarPlay</strong> bölümünü açın.</li>
+          <li><strong>Arabalarım</strong> altından aracınızı seçin ve <strong>Araç Takımları (Widgets)</strong> menüsüne dokunun.</li>
+          <li><strong>Araç Takımı Ekle</strong>’ye dokunup 1. yığına <strong>Dashaura · Slot 1</strong> ekleyin.</li>
+          <li>Geniş ekranlı CarPlay ekranlarında iki modülü yan yana görmek için 2. yığına <strong>Dashaura · Slot 2</strong> ekleyin.</li>
+          <li>Dashaura <strong>Stüdyo</strong> ekranından aracınızı, ülke plakanızı, Gündüz/Gece sürüş modunu ve modülleri dilediğiniz gibi güncelleyin.</li>
+        </ol>
+      </section>
+
+      <section class="panel" data-lang="en">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <p class="faq-q">How do I enable automatic parking &amp; welcome chimes when CarPlay connects or disconnects?</p>
+          <p class="faq-a">Open the Apple <strong>Shortcuts</strong> app → <strong>Automation</strong> → <strong>+</strong> → <strong>CarPlay</strong>. Choose <em>Connects</em> for your Welcome Chime and a second automation for <em>Disconnects</em> with <em>Drop Dashaura Parking Pin</em> (or your Exit Chime), then select <strong>Run Immediately</strong>.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Can I pick my Commute ETA destination or parking spot on Apple Maps?</p>
+          <p class="faq-a">Yes. Open <strong>Commute ETA</strong> in Studio (or tap the map icon on the Smart Parking card in Driver Utility) to drag the pin directly on Apple Maps, search any place, or snap to your Current Location in one tap.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">How do I change my license plate country template?</p>
+          <p class="faq-a">You can choose from 12 authentic templates (TR, DE, FR, ES, IT, NL, UK, US, CH, JP, UAE, or Editorial) during onboarding, in Garage Customizer, or inside <strong>Cockpit Settings</strong>.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">How do I restore or cancel a Pro subscription?</p>
+          <p class="faq-a">Open Dashaura Pro Pass and tap <strong>Restore Purchases</strong> to sync an existing purchase. You can manage or cancel subscriptions anytime in <a class="link" href="https://apps.apple.com/account/subscriptions">Apple Account Subscriptions</a>.</p>
+        </div>
+      </section>
+
+      <section class="panel" data-lang="tr">
+        <h2>Sık Sorulan Sorular</h2>
+        <div class="faq-item">
+          <p class="faq-q">CarPlay bağlanınca karşılama sesi ve araçtan inince otomatik park pini nasıl ayarlanır?</p>
+          <p class="faq-a">Apple <strong>Kestirmeler → Otomasyon → + → CarPlay</strong> adımlarını izleyin. <em>Bağlandığında</em> için <strong>Play Dashaura Ignition Chime</strong>, <em>Bağlantı Kesildiğinde</em> için ise <strong>Drop Dashaura Parking Pin</strong> (veya çıkış sesi) eylemini seçip <strong>Hemen Çalıştır</strong>’ı işaretleyin.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Hedefimi veya park yerimi haritadan seçebilir miyim?</p>
+          <p class="faq-a">Evet. Stüdyo’daki <strong>Canlı Trafik Süresi</strong> ekranından ya da Sürücü sekmesindeki park kartının harita simgesinden Apple Haritalar üzerinde pin sürükleyebilir, mekan arayabilir veya tek dokunuşla <strong>Mevcut Konumu Kullan</strong> diyebilirsiniz.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Ülke plaka şablonumu sonradan değiştirebilir miyim?</p>
+          <p class="faq-a">Evet. 12 ülke şablonu (TR, DE, FR, ES, IT, NL, UK, US, CH, JP, UAE ve Özel) ilk kurulumda, Garaj düzenleyicide ve <strong>Ayarlar</strong> içinde her an değiştirilebilir.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Pro satın alımımı nasıl geri yükler veya iptal ederim?</p>
+          <p class="faq-a">Pro ekranındaki <strong>Satın Alımları Geri Yükle</strong> düğmesiyle mevcut aboneliğinizi eşitleyebilirsiniz. İptal veya yenileme yönetimi için <a class="link" href="https://apps.apple.com/account/subscriptions">Apple Hesap Abonelikleri</a> sayfasını kullanabilirsiniz.</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="kicker" data-lang="en">DIRECT CONTACT</div>
+        <div class="kicker" data-lang="tr">DOĞRUDAN İLETİŞİM</div>
+        <p data-lang="en">Need assistance or want to report a CarPlay display bug? Email <a class="link" href="mailto:support@dashaura.app">support@dashaura.app</a> and include your iPhone model, car head-unit model, and iOS version.</p>
+        <p data-lang="tr">Destek almak veya araç ekranınızla ilgili bir geri bildirim paylaşmak için iPhone ve araç modelinizle birlikte <a class="link" href="mailto:support@dashaura.app">support@dashaura.app</a> adresine yazabilirsiniz.</p>
+      </section>
+    </main>
+
+    <footer>
+      <span>Dashaura · Support</span>
+      <span><a href="privacy.html"><span data-lang="en">Privacy Policy</span><span data-lang="tr">Gizlilik Politikası</span></a></span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var html = document.documentElement;
+      var btns = document.querySelectorAll("[data-set-lang]");
+      function setLang(lang) {
+        if (lang === "tr") {
+          html.classList.add("tr"); html.setAttribute("lang", "tr");
+        } else {
+          html.classList.remove("tr"); html.setAttribute("lang", "en");
+        }
+        btns.forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-set-lang") === lang); });
+      }
+      var paramLang = new URLSearchParams(window.location.search).get("lang");
+      if (paramLang === "tr" || (!paramLang && (navigator.language || "").toLowerCase().startsWith("tr"))) setLang("tr");
+      btns.forEach(function (b) { b.addEventListener("click", function () { setLang(b.getAttribute("data-set-lang")); }); });
+    })();
+  </script>
+</body>
+</html>
